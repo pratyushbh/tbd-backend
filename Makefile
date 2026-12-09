@@ -17,12 +17,13 @@ lint: $(GOLANGCI_LINT)
 lint-fix: $(GOLANGCI_LINT)
 	@echo "==> Running golangci-lint and fixing issues..."
 	$(GOLANGCI_LINT) run --fix ./...
+	
+GOLANGCI_LINT_VERSION ?= v1.64.8   # replace with the version from the command above
 
-# Rule to build golangci-lint locally if it doesn't exist
 $(GOLANGCI_LINT):
-	@echo "==> Installing golangci-lint locally to $(LOCALBIN)..."
+	@echo "==> Installing golangci-lint $(GOLANGCI_LINT_VERSION) to $(LOCALBIN)..."
 	@mkdir -p $(LOCALBIN)
-	GOBIN=$(LOCALBIN) go install github.com/golangci/golangci-lint/cmd/golangci-lint
+	GOBIN=$(LOCALBIN) go install github.com/golangci/golangci-lint/cmd/golangci-lint@$(GOLANGCI_LINT_VERSION)
 
 # This configures the developer's local Git to use the tracked hooks folder
 setup-hooks:
