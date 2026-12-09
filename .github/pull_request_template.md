@@ -8,6 +8,6 @@
 ---
 
 ## ✅ Checklist
-- [ ] Commit messages match format: `[#PR_ID] service-name: message`
+- [ ] Commit messages match format: `[PR_ID] service-name: message`
 - [ ] Local linter passes cleanly via `make lint`
 - [ ] Changes have been tested (unit tests or manual verification)

@@ -1,0 +1,32 @@
+--- a/Makefile
++++ b/Makefile
+@@ -4,6 +4,9 @@
+ # Define the linter binary path
+ GOLANGCI_LINT = $(LOCALBIN)/golangci-lint
+ 
++# Pinned linter version (v1.x matches the config format in .golangci.yml)
++GOLANGCI_LINT_VERSION ?= v1.64.8
++
+ .PHONY: all lint lint-fix clean setup-hooks
+ 
+ all: lint
+@@ -17,9 +20,9 @@
+ lint-fix: $(GOLANGCI_LINT)
+ 	@echo "==> Running golangci-lint and fixing issues..."
+ 	$(GOLANGCI_LINT) run --fix ./...
+-	
+-GOLANGCI_LINT_VERSION ?= v1.64.8   # replace with the version from the command above
+ 
++# Rule to install the pinned golangci-lint locally if it doesn't exist
++# (to change versions: bump GOLANGCI_LINT_VERSION, then run `make clean`)
+ $(GOLANGCI_LINT):
+ 	@echo "==> Installing golangci-lint $(GOLANGCI_LINT_VERSION) to $(LOCALBIN)..."
+ 	@mkdir -p $(LOCALBIN)
+@@ -29,6 +32,7 @@
+ setup-hooks:
+ 	@echo "==> Configuring Git hooks..."
+ 	git config core.hooksPath .githooks/hooks
++	@chmod +x .githooks/hooks/pre-commit
+ 	@chmod +x .githooks/hooks/commit-msg
+ 	@chmod +x .githooks/hooks/pre-push
+ 	@echo "✅ Git hooks are now active!"
